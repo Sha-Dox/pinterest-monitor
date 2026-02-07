@@ -239,7 +239,8 @@ def api_config():
         }
     })
 
-if __name__ == '__main__':
+def main():
+    """Main entry point for the application"""
     try:
         host = config.get('server', 'host')
         port = config.get_int('server', 'port')
@@ -257,3 +258,6 @@ if __name__ == '__main__':
     except KeyboardInterrupt:
         print("\nStopping scheduler...")
         scheduler.stop()
+
+if __name__ == '__main__':
+    main()

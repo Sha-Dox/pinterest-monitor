@@ -20,10 +20,16 @@ Real-time OSINT monitoring tool for Pinterest boards and user activity.
 ### Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/pinterest_monitor.git
-cd pinterest_monitor
+# Quick install from GitHub
+pip install git+https://github.com/Sha-Dox/pinterest-monitor.git
+
+# OR clone and install manually
+git clone https://github.com/Sha-Dox/pinterest-monitor.git
+cd pinterest-monitor
 pip install -r requirements.txt
 ```
+
+📖 **[See detailed installation guide](INSTALL.md)**
 
 ### Configuration
 
