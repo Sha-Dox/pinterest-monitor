@@ -2,7 +2,7 @@
 
 Real-time OSINT monitoring tool for Pinterest boards and user activity.
 
-## �� Features
+## Features
 
 - Monitor Pinterest boards for new pins
 - Track pin count changes
