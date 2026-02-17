@@ -97,25 +97,14 @@ def api_add_board():
     
     return jsonify({'success': False, 'error': 'Failed to add board'}), 500
 
-@app.route('/api/add-user', methods=['POST'])
-def api_add_user():
-    """Add all boards for a Pinterest user"""
-    data = request.json
-    username = data.get('username', '').strip()
-    
-    if not username:
-        return jsonify({'success': False, 'error': 'Username is required'}), 400
-    
-    # Remove @ if present
-    username = username.lstrip('@')
-    
-    # Get user profile info
-    logger.info(f"Fetching profile for user: {username}")
-    user_info = monitor.get_user_info(username)
+def add_user_and_boards(username, user_info=None):
+    """Add a user profile (if available) and all discoverable boards."""
+    if user_info is None:
+        logger.info(f"Fetching profile for user: {username}")
+        user_info = monitor.get_user_info(username)
     
     if user_info:
-        # Add or update user profile
-        user_id = add_user(
+        add_user(
             username=user_info['username'],
             display_name=user_info['display_name']
         )
@@ -125,9 +114,8 @@ def api_add_user():
     boards = monitor.get_user_boards(username)
     
     if not boards:
-        return jsonify({'success': False, 'error': f'Could not find boards for user: {username}'}), 400
+        return {'success': False, 'error': f'Could not find boards for user: {username}'}, 400
     
-    # Add each board
     added = []
     skipped = []
     
@@ -151,12 +139,47 @@ def api_add_user():
     if skipped:
         message += f". Skipped {len(skipped)} already monitored."
     
-    return jsonify({
+    return {
         'success': True,
         'message': message,
         'added': added,
         'skipped': skipped
-    })
+    }, 200
+
+@app.route('/api/add-user', methods=['POST'])
+def api_add_user():
+    """Add all boards for a Pinterest user"""
+    data = request.json or {}
+    username = data.get('username', '').strip()
+    
+    if not username:
+        return jsonify({'success': False, 'error': 'Username is required'}), 400
+    
+    username = username.lstrip('@')
+    response, status_code = add_user_and_boards(username)
+    return jsonify(response), status_code
+
+@app.route('/api/add-email', methods=['POST'])
+def api_add_email():
+    """Add a Pinterest account using an email-derived username"""
+    data = request.json or {}
+    email = data.get('email', '').strip()
+    
+    if not email:
+        return jsonify({'success': False, 'error': 'Email is required'}), 400
+    
+    logger.info(f"Resolving profile from email: {email}")
+    user_info = monitor.get_user_info_by_email(email)
+    
+    if not user_info:
+        return jsonify({'success': False, 'error': f'Could not resolve Pinterest account for: {email}'}), 400
+    
+    username = user_info['username']
+    response, status_code = add_user_and_boards(username, user_info=user_info)
+    if status_code == 200:
+        response['resolved_username'] = username
+    
+    return jsonify(response), status_code
 
 @app.route('/api/check-now', methods=['POST'])
 def api_check_now():

@@ -35,6 +35,21 @@
                         <h5 class="mb-0"><i class="bi bi-plus-circle"></i> Add to Monitor</h5>
                     </div>
                     <div class="card-body">
+                        <!-- Add User by Email Form -->
+                        <h6 class="text-muted">Add by Email</h6>
+                        <form id="addEmailForm" class="mb-4">
+                            <div class="mb-3">
+                                <label class="form-label small">Account Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="user@example.com" required>
+                                <div class="form-text">Resolves username from email and adds profile + boards</div>
+                            </div>
+                            <button type="submit" class="btn btn-danger w-100">
+                                <i class="bi bi-envelope-plus"></i> Add by Email
+                            </button>
+                        </form>
+
+                        <hr>
+
                         <!-- Add User Form -->
                         <h6 class="text-muted">Add User</h6>
                         <form id="addUserForm" class="mb-4">

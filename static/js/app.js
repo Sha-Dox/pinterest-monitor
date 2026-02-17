@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setInterval(loadStats, 30000);
     
     // Form handlers
+    document.getElementById('addEmailForm').addEventListener('submit', handleAddEmail);
     document.getElementById('addUserForm').addEventListener('submit', handleAddUser);
     document.getElementById('addBoardForm').addEventListener('submit', handleAddBoard);
 });
@@ -285,6 +286,43 @@ function toggleUserBoards(collapseId) {
     } else {
         element.classList.add('show');
         arrow.style.transform = 'rotate(0deg)';
+    }
+}
+
+// Handle add email form
+async function handleAddEmail(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value.trim();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Adding...';
+    
+    try {
+        const response = await fetch('/api/add-email', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({email})
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showToast(data.message, 'success');
+            document.getElementById('email').value = '';
+            loadBoards();
+            loadUsers();
+            loadStats();
+        } else {
+            showToast(data.error || 'Failed to add account by email', 'error');
+        }
+    } catch (error) {
+        showToast('Error adding account by email: ' + error.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
     }
 }
 

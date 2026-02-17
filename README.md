@@ -8,6 +8,7 @@ Real-time OSINT monitoring tool for Pinterest boards and user activity.
 - Track pin count changes
 - Web-based dashboard
 - Scheduled monitoring
+- Add accounts by email
 - Optional CORAL integration
 
 ## 🚀 Quick Start
@@ -52,6 +53,14 @@ Then open http://localhost:5001 in your browser.
 
 ### Add Boards to Monitor
 Add Pinterest board URLs through the web interface.
+
+### Add Accounts by Email
+Add an account by email through the web interface or API:
+```bash
+curl -X POST http://localhost:5001/api/add-email \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com"}'
+```
 
 ### View History
 See pin count changes over time with graphs.

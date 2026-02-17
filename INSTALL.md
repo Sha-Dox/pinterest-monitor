@@ -59,6 +59,13 @@ python app.py
 ### Access the dashboard:
 Open http://localhost:5001 in your browser
 
+### Add account by email (API)
+```bash
+curl -X POST http://localhost:5001/api/add-email \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@example.com"}'
+```
+
 ## Troubleshooting
 
 ### Port already in use

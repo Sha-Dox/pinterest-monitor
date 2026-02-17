@@ -1,4 +1,17 @@
-# Release Notes - Pinterest Monitor v1.0.0
+# Release Notes - Pinterest Monitor
+
+## v1.0.1
+
+### Added
+
+- Email-based account onboarding in UI and API (`POST /api/add-email`)
+- Email local-part username resolution in `PinterestMonitor.get_user_info_by_email()`
+
+### Changed
+
+- Reused a shared `add_user_and_boards` flow for both username and email onboarding
+
+## v1.0.0
 
 ## 🎉 Initial Release
 

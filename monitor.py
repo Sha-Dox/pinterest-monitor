@@ -149,6 +149,31 @@ class PinterestMonitor:
             path += '/'
         
         return f"https://{parsed.netloc}{path}"
+
+    def get_user_info_by_email(self, email):
+        """Resolve Pinterest profile info using the email local-part strategy."""
+        if '@' not in email:
+            return None
+        
+        local_part = email.split('@', 1)[0].strip()
+        if not local_part:
+            return None
+        
+        username = re.sub(r'[^a-zA-Z0-9]', '', local_part)
+        if not username:
+            return None
+        
+        candidates = [username]
+        lower_username = username.lower()
+        if lower_username != username:
+            candidates.append(lower_username)
+        
+        for candidate in candidates:
+            user_info = self.get_user_info(candidate)
+            if user_info:
+                return user_info
+        
+        return None
     
     def get_user_info(self, username):
         """Get user profile information"""
